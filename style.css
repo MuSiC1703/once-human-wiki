@@ -1771,7 +1771,8 @@ option:hover, option:focus {
 @media (max-width: 768px) {
   .header {
     padding: 10px 14px;
-    position: sticky;
+    position: relative;
+    top: auto;
   }
   .header::after {
     left: 10px;
@@ -2128,7 +2129,9 @@ option:hover, option:focus {
     grid-template-columns: 1fr !important;
   }
   .meta-item {
-    flex: 1 1 100%;
+    flex: 1 1 auto;
+    font-size: 11px;
+    padding: 4px 8px;
   }
   .inv-grid {
     grid-template-columns: repeat(2, 1fr);
