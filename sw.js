@@ -1,11 +1,13 @@
-const CACHE_NAME = 'oh-wiki-v77';
+const CACHE_NAME = 'oh-wiki-v78';
 
 const PRECACHE_ASSETS = [
   './',
   './index.html',
   './style.css',
   './script.js',
+  './ny-garland.js',
   './manifest.json',
+  './images/ny-branches.webp',
   './data/deviants.json',
   './data/variants.json',
   './data/perks.json',
