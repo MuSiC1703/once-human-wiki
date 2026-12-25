@@ -39,8 +39,7 @@ body {
   background: linear-gradient(180deg, #17090c 0%, var(--bg-0) 100%);
   border-bottom: 1px solid var(--border);
   padding: 24px 20px;
-  position: sticky;
-  top: 0;
+  position: relative;
   z-index: 50;
   backdrop-filter: blur(10px);
   box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
