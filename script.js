@@ -43,9 +43,9 @@ function handleImageError(img) {
 
 function renderCategoryTags(d) {
   return (d.category || []).map(c => {
-    if (c === 'combat') return '<span class="cat-tag cat-combat">⚔️ Боевой</span>';
-    if (c === 'territory') return '<span class="cat-tag cat-territory">🏡 Территориальный</span>';
-    if (c === 'crafting' || c === 'artisan') return '<span class="cat-tag cat-artisan">🔨 Ремесленный</span>';
+    if (c === 'combat') return '<span class="cat-tag cat-combat">Боевой</span>';
+    if (c === 'territory') return '<span class="cat-tag cat-territory">Территориальный</span>';
+    if (c === 'crafting' || c === 'artisan') return '<span class="cat-tag cat-artisan">Ремесленный</span>';
     return `<span class="cat-tag">${escapeHtml(c)}</span>`;
   }).join('');
 }
@@ -361,12 +361,12 @@ function renderCard(d) {
         <img src="${escapeHtml(cardImg)}" data-remote="${escapeHtml(cardRemote)}" alt="${escapeHtml(d.name_ru)}" data-fallback="${escapeHtml(d.imageFallback || '◈')}" loading="lazy" onerror="handleImageError(this)">
         ${favVariant 
           ? `<div class="card-fav-morph-badge" title="Выбранный вами морф: ${escapeHtml(favVariant.name_ru)}">⭐ ${escapeHtml(favVariant.name_ru)}</div>`
-          : (morphCount > 0 ? `<div class="card-shiny-badge" title="Имеет ${morphCount} редких морфов">✨ Морфы: ${morphCount}</div>` : '')
+          : (morphCount > 0 ? `<div class="card-shiny-badge" title="Имеет ${morphCount} редких морфов">Морфы: ${morphCount}</div>` : '')
         }
       </div>
       <div class="card-body">
         <div class="card-title">${escapeHtml(d.name_ru)} <span class="card-title-en">${escapeHtml(d.name_en || '')}</span></div>
-        ${favVariant ? `<div class="card-morph-selected-title">✨ Активен морф: <b>${escapeHtml(favVariant.name_ru)}</b></div>` : ''}
+        ${favVariant ? `<div class="card-morph-selected-title">Морф: <b>${escapeHtml(favVariant.name_ru)}</b></div>` : ''}
         <div class="card-category">
           ${renderCategoryTags(d)}
         </div>
@@ -407,7 +407,7 @@ function openModal(id) {
 
     <!-- БЛОК 1: СПОСОБНОСТИ И МЕХАНИКИ -->
     <div class="modal-section">
-      <h3>⚡ Способности и механика</h3>
+      <h3>Способности и механика</h3>
       ${d.category.includes('combat') && d.skills ? `
         <div class="skill-row">
           <div class="skill-key-badge">E</div>
@@ -425,7 +425,7 @@ function openModal(id) {
         </div>
         ${(d.skills.mechanics && Array.isArray(d.skills.mechanics) && d.skills.mechanics.length > 0) ? `
           <div class="mechanics-box">
-            <div class="mechanics-title">🎯 Механика навыков:</div>
+            <div class="mechanics-title">Механика навыков:</div>
             <ul class="mechanics-list">
               ${d.skills.mechanics.map(m => `<li>${escapeHtml(m)}</li>`).join('')}
             </ul>
@@ -446,11 +446,11 @@ function openModal(id) {
       ${d.category.includes('crafting') ? `
         <div class="craft-detail-box">
           <div class="craft-box-item">
-            <div class="craft-label">📦 Производимые материалы:</div>
+            <div class="craft-label">Производимые материалы:</div>
             <div class="craft-text">${escapeHtml(d.materials || '—')}</div>
           </div>
           <div class="craft-box-item">
-            <div class="craft-label">🔨 Создаваемые предметы:</div>
+            <div class="craft-label">Создаваемые предметы:</div>
             <div class="craft-text">${escapeHtml(d.craftItems || '—')}</div>
           </div>
         </div>
@@ -459,7 +459,7 @@ function openModal(id) {
 
     <!-- БЛОК 3: УСЛОВИЯ СОДЕРЖАНИЯ (MOOD BOOSTERS) -->
     <div class="modal-section">
-      <h3>🔆 Предпочтения в колбе (Условия содержания)</h3>
+      <h3>Предпочтения в колбе (Условия содержания)</h3>
       <p style="font-size:13px; color:var(--text-dim); margin-bottom:10px; font-style:italic;">
         Обеспечьте эти условия в Изолированном блоке безопасности для максимальной эффективности и быстрого восстановления.
       </p>
@@ -469,7 +469,7 @@ function openModal(id) {
             ? d.containment
             : (typeof d.containment === 'string' && d.containment.trim() ? [d.containment.trim()] : []);
           return chips.length > 0
-            ? chips.map(c => `<div class="containment-chip">✓ ${escapeHtml(c)}</div>`).join('')
+            ? chips.map(c => `<div class="containment-chip">${escapeHtml(c)}</div>`).join('')
             : '<div class="containment-chip">Стандартные условия содержания</div>';
         })()}
       </div>
@@ -479,21 +479,21 @@ function openModal(id) {
     <div class="modal-section modal-morph-section">
       <div class="morph-section-header">
         <div class="morph-title-wrap">
-          <span class="morph-sparkle-icon">✨</span>
+          
           <h3>${(Array.isArray(d.variants) && d.variants.length > 0) ? `Морфы и вариации (${d.variants.length})` : 'Рекомендованные перки и получение'}</h3>
         </div>
       </div>
       ${(Array.isArray(d.variants) && d.variants.length > 0) ? `
         <div class="morph-tabs-bar" role="tablist" aria-label="Вариации девианта">
           <button class="morph-tab-btn ${activeMorphId === 'original' ? 'active' : ''}" data-morph="original" type="button">
-            <span class="tab-icon">★</span>
+            
             <span class="tab-text">Оригинал (Базовый)</span>
           </button>
           ${d.variants.map((v, idx) => {
             const isThisFav = state.favoriteMorphs[d.id] === v.id;
             return `
               <button class="morph-tab-btn ${activeMorphId === v.id ? 'active' : ''} ${isThisFav ? 'is-fav-tab' : ''} ${v.isBestChoice ? 'is-best-tab' : ''}" data-morph="${escapeHtml(v.id)}" data-idx="${idx}" type="button">
-                <span class="tab-icon">${isThisFav ? '⭐' : (v.isBestChoice ? '👑' : '✨')}</span>
+                <span class="tab-icon">${isThisFav ? '★' : ''}</span>
                 <span class="tab-text">${escapeHtml(v.name_ru)}</span>
               </button>
             `;
@@ -509,10 +509,10 @@ function openModal(id) {
       <div class="modal-loc-header">
         <div class="modal-loc-title-group">
           <div class="modal-loc-main-title">
-            <span class="loc-header-pin">📍</span>
+            
             <h3>Где получить</h3>
           </div>
-          <span class="loc-pill sc-all" id="modalLocFormBadge">★ Базовая форма</span>
+          <span class="loc-pill sc-all" id="modalLocFormBadge">Базовая форма</span>
         </div>
       </div>
 
@@ -547,12 +547,12 @@ function openModal(id) {
     if (locDescEl) {
       if (morphId === 'original') {
         locDescEl.textContent = d.location || 'Открытый мир / Исследование / Бункеры';
-        if (locBadgeEl) locBadgeEl.textContent = '★ Базовая форма';
+        if (locBadgeEl) locBadgeEl.textContent = 'Базовая форма';
       } else {
         const v = (d.variants || []).find(x => x.id === morphId);
         if (v) {
           locDescEl.textContent = v.location || d.location || 'Открытый мир / Исследование / Бункеры';
-          if (locBadgeEl) locBadgeEl.textContent = `✨ ${v.name_ru}`;
+          if (locBadgeEl) locBadgeEl.textContent = `${v.name_ru}`;
         }
       }
     }
@@ -568,7 +568,7 @@ function openModal(id) {
         morphDisplayBox.innerHTML = `
           <div class="morph-preview-card">
             <div class="morph-card-top">
-              <div class="morph-card-badge">★ Базовая форма (Оригинал)</div>
+              <div class="morph-card-badge">Базовая форма (Оригинал)</div>
               ${hasCurrentFav ? `
                 <button type="button" class="btn-morph-fav-action btn-reset-morph-fav" id="btnResetMorphFav">
                   <span>↩ Вернуть базовый вид (убрать морф из избранного)</span>
@@ -580,15 +580,15 @@ function openModal(id) {
 
             ${d.isBestChoice ? `
               <div class="modal-choice-banner is-best" style="margin-top: 6px; margin-bottom: 8px; padding: 8px 12px;">
-                <span class="choice-star" style="font-size: 18px;">👑</span>
+                
                 <div class="choice-text">
-                  <strong style="color: #fde68a; font-size: 13px;">⭐ ЛУЧШИЙ ВЫБОР: ДА</strong>
+                  <strong style="color: #fde68a; font-size: 13px;">ЛУЧШИЙ ВЫБОР: ДА</strong>
                   <span style="font-size: 11.5px;">Базовая форма девианта официально рекомендована в качестве лучшего варианта!</span>
                 </div>
               </div>
             ` : `
               <div class="modal-choice-banner is-normal" style="margin-top: 6px; margin-bottom: 8px; padding: 8px 12px;">
-                <span class="choice-star" style="font-size: 16px;">✦</span>
+                
                 <div class="choice-text">
                   <strong style="font-size: 13px;">ЛУЧШИЙ ВЫБОР: НЕТ</strong>
                   <span style="font-size: 11.5px;">Базовый вариант девианта.</span>
@@ -598,7 +598,7 @@ function openModal(id) {
 
             ${d.location ? `
               <div class="morph-source-row">
-                <span class="morph-source-icon">📍</span>
+                
                 <span class="morph-source-text"><strong>Где получить:</strong> ${escapeHtml(d.location)}</span>
               </div>
             ` : ''}
@@ -632,7 +632,7 @@ function openModal(id) {
               if (b.dataset.morph !== 'original') {
                 const icon = b.querySelector('.tab-icon');
                 const vMatch = (d.variants || []).find(x => x.id === b.dataset.morph);
-                if (icon) icon.textContent = (vMatch && vMatch.isBestChoice) ? '👑' : '✨';
+                if (icon) icon.textContent = '';
               }
             });
             updateMorphView('original');
@@ -656,7 +656,7 @@ function openModal(id) {
         morphDisplayBox.innerHTML = `
           <div class="morph-preview-card active-morph ${isFav ? 'is-favorited-card' : ''}">
             <div class="morph-card-top">
-              <div class="morph-card-badge morph-badge-rainbow">✨ Редкий Морф</div>
+              <div class="morph-card-badge morph-badge-rainbow">Редкий морф</div>
               <button type="button" class="btn-morph-fav-action ${isFav ? 'active' : ''}" id="btnToggleMorphFav">
                 <span class="star-icon">${isFav ? '★' : '☆'}</span>
                 <span class="action-text">${isFav ? 'В избранном (Основной вид)' : 'Сделать этот морф основным'}</span>
@@ -670,15 +670,15 @@ function openModal(id) {
             <!-- СТАТУС ЛУЧШИЙ ВЫБОР -->
             ${v.isBestChoice ? `
               <div class="modal-choice-banner is-best" style="margin-top: 6px; margin-bottom: 8px; padding: 8px 12px;">
-                <span class="choice-star" style="font-size: 18px;">👑</span>
+                
                 <div class="choice-text">
-                  <strong style="color: #fde68a; font-size: 13px;">⭐ ЛУЧШИЙ ВЫБОР: ДА</strong>
+                  <strong style="color: #fde68a; font-size: 13px;">ЛУЧШИЙ ВЫБОР: ДА</strong>
                   <span style="font-size: 11.5px;">Этот морф официально отмечен в таблице как один из лучших выборов!</span>
                 </div>
               </div>
             ` : `
               <div class="modal-choice-banner is-normal" style="margin-top: 6px; margin-bottom: 8px; padding: 8px 12px;">
-                <span class="choice-star" style="font-size: 16px;">✦</span>
+                
                 <div class="choice-text">
                   <strong style="font-size: 13px;">ЛУЧШИЙ ВЫБОР: НЕТ</strong>
                   <span style="font-size: 11.5px;">Альтернативная косметическая вариация.</span>
@@ -687,7 +687,7 @@ function openModal(id) {
             `}
 
             <div class="morph-source-row">
-              <span class="morph-source-icon">📍</span>
+              
               <span class="morph-source-text"><strong>Где получить:</strong> ${escapeHtml(v.location || 'Открытый мир / Исследование')}</span>
             </div>
 
@@ -721,7 +721,7 @@ function openModal(id) {
               state.favoriteMorphs[d.id] = v.id;
               localStorage.setItem('oh_fav_morphs', JSON.stringify(state.favoriteMorphs));
               updateFavCount();
-              showToast(`⭐ "${v.name_ru}" выбран как основной вид девианта`);
+              showToast(`"${v.name_ru}" выбран как основной вид девианта`);
             }
             body.querySelectorAll('.morph-tab-btn').forEach(b => {
               const thisFav = state.favoriteMorphs[d.id] === b.dataset.morph;
@@ -729,7 +729,7 @@ function openModal(id) {
               if (b.dataset.morph !== 'original') {
                 const icon = b.querySelector('.tab-icon');
                 const vMatch = (d.variants || []).find(x => x.id === b.dataset.morph);
-                if (icon) icon.textContent = thisFav ? '⭐' : ((vMatch && vMatch.isBestChoice) ? '👑' : '✨');
+                if (icon) icon.textContent = thisFav ? '★' : '';
               }
             });
             updateMorphView(v.id);
@@ -782,13 +782,13 @@ function renderTraits() {
 
   const allItems = [];
 
-  (PERKS.general || []).forEach(p => allItems.push({ ...p, category: 'general', catLabel: '🧬 Основной', badgeClass: 'scope-general' }));
-  (PERKS.combat || []).forEach(p => allItems.push({ ...p, category: 'combat', catLabel: '⚔️ Боевой', badgeClass: 'scope-combat' }));
-  (PERKS.territory || []).forEach(p => allItems.push({ ...p, category: 'territory', catLabel: '🏡 Территориальный', badgeClass: 'scope-territory' }));
-  (PERKS.artisan || []).forEach(p => allItems.push({ ...p, category: 'artisan', catLabel: '🔨 Ремесленный', badgeClass: 'scope-artisan' }));
-  (PERKS.crafting_animal || []).forEach(p => allItems.push({ ...p, category: 'crafting', subCategory: 'animal', catLabel: '🧪 Крафтовый (Животное)', badgeClass: 'scope-crafting', isCraftDual: true }));
-  (PERKS.crafting_furniture || []).forEach(p => allItems.push({ ...p, category: 'crafting', subCategory: 'furniture', catLabel: '🧪 Крафтовый (Мебель)', badgeClass: 'scope-crafting', isCraftDual: true }));
-  (PERKS.chaos || []).forEach(p => allItems.push({ ...p, category: 'chaos', catLabel: '🌀 Хаосный', badgeClass: 'scope-chaos' }));
+  (PERKS.general || []).forEach(p => allItems.push({ ...p, category: 'general', catLabel: 'Основной', badgeClass: 'scope-general' }));
+  (PERKS.combat || []).forEach(p => allItems.push({ ...p, category: 'combat', catLabel: 'Боевой', badgeClass: 'scope-combat' }));
+  (PERKS.territory || []).forEach(p => allItems.push({ ...p, category: 'territory', catLabel: 'Территориальный', badgeClass: 'scope-territory' }));
+  (PERKS.artisan || []).forEach(p => allItems.push({ ...p, category: 'artisan', catLabel: 'Ремесленный', badgeClass: 'scope-artisan' }));
+  (PERKS.crafting_animal || []).forEach(p => allItems.push({ ...p, category: 'crafting', subCategory: 'animal', catLabel: 'Крафтовый (Животное)', badgeClass: 'scope-crafting', isCraftDual: true }));
+  (PERKS.crafting_furniture || []).forEach(p => allItems.push({ ...p, category: 'crafting', subCategory: 'furniture', catLabel: 'Крафтовый (Мебель)', badgeClass: 'scope-crafting', isCraftDual: true }));
+  (PERKS.chaos || []).forEach(p => allItems.push({ ...p, category: 'chaos', catLabel: 'Хаосный', badgeClass: 'scope-chaos' }));
 
   const query = (state.search || '').trim().toLowerCase();
 
@@ -823,22 +823,22 @@ function renderTraits() {
           <span>Все</span><b class="chip-count">${counts.all}</b>
         </button>
         <button class="category-btn traits-chip ${activeScope === 'general' ? 'active' : ''}" data-scope="general" type="button">
-          <span>🧬 Основные</span><b class="chip-count">${counts.general}</b>
+          <span>Основные</span><b class="chip-count">${counts.general}</b>
         </button>
         <button class="category-btn traits-chip ${activeScope === 'combat' ? 'active' : ''}" data-scope="combat" type="button">
-          <span>⚔️ Боевые</span><b class="chip-count">${counts.combat}</b>
+          <span>Боевые</span><b class="chip-count">${counts.combat}</b>
         </button>
         <button class="category-btn traits-chip ${activeScope === 'territory' ? 'active' : ''}" data-scope="territory" type="button">
-          <span>🏡 Территориальные</span><b class="chip-count">${counts.territory}</b>
+          <span>Территориальные</span><b class="chip-count">${counts.territory}</b>
         </button>
         <button class="category-btn traits-chip ${activeScope === 'artisan' ? 'active' : ''}" data-scope="artisan" type="button">
-          <span>🔨 Ремесленные</span><b class="chip-count">${counts.artisan}</b>
+          <span>Ремесленные</span><b class="chip-count">${counts.artisan}</b>
         </button>
         <button class="category-btn traits-chip ${activeScope === 'crafting' ? 'active' : ''}" data-scope="crafting" type="button">
-          <span>🧪 Крафтовые</span><b class="chip-count">${counts.crafting}</b>
+          <span>Крафтовые</span><b class="chip-count">${counts.crafting}</b>
         </button>
         <button class="category-btn traits-chip ${activeScope === 'chaos' ? 'active' : ''}" data-scope="chaos" type="button">
-          <span>🌀 Хаосные</span><b class="chip-count">${counts.chaos}</b>
+          <span>Хаосные</span><b class="chip-count">${counts.chaos}</b>
         </button>
       </div>
     `;
@@ -887,11 +887,11 @@ function renderTraits() {
             ${p.isCraftDual ? `
               <div class="craft-effect-box">
                 <div class="craft-effect-row">
-                  <div class="effect-heading">⚔️ На боевых девиантах:</div>
+                  <div class="effect-heading">На боевых девиантах:</div>
                   <p>${escapeHtml(p.combatEffect || '—')}</p>
                 </div>
                 <div class="craft-effect-row">
-                  <div class="effect-heading">🏡 На территориальных и ремесленных девиантах:</div>
+                  <div class="effect-heading">На территориальных и ремесленных девиантах:</div>
                   <p>${escapeHtml(p.territoryEffect || '—')}</p>
                 </div>
               </div>

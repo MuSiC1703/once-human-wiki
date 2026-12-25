@@ -2846,3 +2846,307 @@ option:hover, option:focus {
   object-fit: contain;
   filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.6));
 }
+
+
+/* ==========================================================================
+   ЧИСТЫЙ ИНТЕРФЕЙС, ЧИТАЕМОСТЬ И СПОКОЙНАЯ ГРАФИТОВАЯ ПАЛИТРА
+   ========================================================================== */
+
+:root {
+  --bg-0: #0d0f13;
+  --bg-1: #13161c;
+  --bg-2: #1a1e26;
+  --bg-3: #222733;
+  --bg-card: #15181f;
+  --accent: #e5484d;
+  --accent-2: #d9a86c;
+  --danger: #ef4444;
+  --text: #f3f4f6;
+  --text-dim: #9ca3af;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-focus: rgba(255, 255, 255, 0.28);
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+body {
+  background: var(--bg-0);
+  background-image: none;
+  color: var(--text);
+}
+
+.header {
+  background: #111318;
+  box-shadow: none;
+  backdrop-filter: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.header::after {
+  display: none;
+}
+
+.logo-icon {
+  animation: none;
+  text-shadow: none;
+  color: var(--accent);
+}
+
+.logo h1 {
+  background: none;
+  -webkit-text-fill-color: #f9fafb;
+  color: #f9fafb;
+}
+
+.subtitle {
+  color: #7c8494;
+}
+
+/* Спокойные кнопки соцсетей без лишнего свечения */
+.social-btn {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  color: #d1d5db;
+  box-shadow: none;
+  text-transform: none;
+  letter-spacing: 0.2px;
+  font-weight: 600;
+  border-radius: 6px;
+}
+
+.social-btn:hover {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  box-shadow: none;
+  transform: none;
+}
+
+.social-twitch .social-icon { color: #a970ff; }
+.social-discord .social-icon { color: #7289da; }
+.social-youtube .social-icon { color: #e5484d; }
+
+/* Статистика в шапке — чистой строкой без лишних рамочек */
+.header-meta {
+  gap: 16px;
+}
+
+.meta-item {
+  background: transparent;
+  border: none;
+  padding: 0;
+  box-shadow: none;
+  font-size: 13px;
+  color: #8b93a2;
+}
+
+.meta-item b {
+  color: #e5e7eb;
+  font-weight: 600;
+}
+
+/* Главные вкладки — аккуратное подчёркивание без громоздких коробок */
+.view-tabs {
+  background: transparent;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  gap: 24px;
+}
+
+.view-tab {
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  padding: 12px 4px;
+  color: #8b93a2;
+  box-shadow: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.view-tab:hover {
+  color: #e5e7eb;
+}
+
+.view-tab.active {
+  background: transparent;
+  border-bottom-color: var(--accent);
+  color: #ffffff;
+  box-shadow: none;
+}
+
+/* Блок поиска и фильтров — без тяжёлой внешней рамки */
+.controls {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding-top: 16px;
+  padding-bottom: 8px;
+}
+
+.search-input-wrap {
+  background: var(--bg-card);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+.search-input-wrap:focus-within {
+  border-color: rgba(255, 255, 255, 0.25);
+  box-shadow: none;
+}
+
+#searchInput {
+  padding-left: 14px;
+  color: var(--text);
+}
+
+.btn-reset {
+  background: var(--bg-card);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  color: var(--text-dim);
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+.btn-reset:hover {
+  background: var(--bg-2);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.category-btn {
+  background: var(--bg-card);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--text-dim);
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+.category-btn:hover {
+  background: var(--bg-2);
+  color: #e5e7eb;
+}
+
+.category-btn.active {
+  background: rgba(229, 72, 77, 0.14);
+  border-color: rgba(229, 72, 77, 0.5);
+  color: #ffffff;
+  box-shadow: none;
+}
+
+.chip-count {
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--text-dim);
+}
+
+.category-btn.active .chip-count {
+  background: rgba(229, 72, 77, 0.28);
+  color: #ffd0d2;
+}
+
+/* Карточки девиантов — чистые тонкие границы без назойливых теней */
+.card {
+  background: var(--bg-card);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 10px;
+  box-shadow: none;
+}
+
+.card:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.card-img {
+  background: #1b1f28;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.card-shiny-badge {
+  background: rgba(13, 15, 19, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #e5e7eb;
+  box-shadow: none;
+  border-radius: 6px;
+  font-weight: 600;
+  backdrop-filter: blur(4px);
+}
+
+.cat-tag {
+  border: none;
+  box-shadow: none;
+  border-radius: 5px;
+}
+
+/* Модалка девианта — больше воздуха и меньше визуального шума */
+.modal-content {
+  background: #14171e;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+}
+
+.modal-img {
+  background: #1b1f28;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 10px;
+}
+
+.modal-section,
+.morph-detail-card,
+.perk-col-card,
+.modal-choice-banner {
+  background: #1a1e27;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow: none;
+  border-radius: 8px;
+}
+
+.modal-choice-banner.is-best {
+  background: rgba(217, 168, 108, 0.1);
+  border-color: rgba(217, 168, 108, 0.35);
+}
+
+.morph-tab-btn {
+  background: #1a1e27;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--text-dim);
+  box-shadow: none;
+  border-radius: 6px;
+}
+
+.morph-tab-btn.active {
+  background: rgba(229, 72, 77, 0.15);
+  border-color: rgba(229, 72, 77, 0.5);
+  color: #ffffff;
+}
+
+/* Карточки перков */
+.trait-card {
+  background: var(--bg-card);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 10px;
+  box-shadow: none;
+}
+
+.stats-bar {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+@media (max-width: 768px) {
+  .header-meta {
+    gap: 10px 14px;
+    justify-content: flex-start;
+  }
+  .meta-item {
+    flex: 0 1 auto;
+    padding: 0;
+    text-align: left;
+  }
+}
