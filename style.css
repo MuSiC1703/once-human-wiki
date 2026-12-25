@@ -3078,7 +3078,7 @@ body {
   border-radius: 5px;
 }
 
-/* Модалка девианта — больше воздуха и меньше визуального шума */
+/* Модалка девианта — убрана вложенность «коробка в коробке», секции разделены тонкими линиями */
 .modal-content {
   background: #14171e;
   border: 1px solid rgba(255, 255, 255, 0.1);
@@ -3093,6 +3093,27 @@ body {
 }
 
 .modal-section,
+.modal-section.modal-morph-section,
+.modal-section.modal-location-card {
+  background: transparent !important;
+  border: none !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 0 !important;
+  padding: 20px 0 4px !important;
+  margin: 20px 0 0 !important;
+  box-shadow: none !important;
+}
+
+.modal-section h3 {
+  border-bottom: none;
+  padding-bottom: 0;
+  margin-bottom: 12px;
+}
+
+.craft-box-item,
+.skill-row,
+.mechanics-box,
+.modal-loc-box,
 .morph-detail-card,
 .perk-col-card,
 .modal-choice-banner {
@@ -3100,6 +3121,12 @@ body {
   border: 1px solid rgba(255, 255, 255, 0.07);
   box-shadow: none;
   border-radius: 8px;
+}
+
+.morph-detail-card {
+  background: transparent;
+  border: none;
+  padding: 8px 0 0;
 }
 
 .modal-choice-banner.is-best {
