@@ -1,4 +1,4 @@
-const CACHE_NAME = 'oh-wiki-v80';
+const CACHE_NAME = 'oh-wiki-v81';
 
 const PRECACHE_ASSETS = [
   './',
